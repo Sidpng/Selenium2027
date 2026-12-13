@@ -1,0 +1,38 @@
+file_export_version=3.0
+
+# Editor: black ground, white text
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.Background=0,0,0
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.Background.SystemDefault=false
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.Foreground=255,255,255
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.Foreground.SystemDefault=false
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.SelectionBackground=38,79,120
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.SelectionBackground.SystemDefault=false
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.SelectionForeground=255,255,255
+/instance/org.eclipse.ui.editors/AbstractTextEditor.Color.SelectionForeground.SystemDefault=false
+/instance/org.eclipse.ui.editors/currentLineColor=28,28,28
+/instance/org.eclipse.ui.editors/lineNumberColor=128,128,128
+/instance/org.eclipse.ui.editors/printMarginColor=50,50,50
+
+# Java syntax colours
+/instance/org.eclipse.jdt.ui/java_default=255,255,255
+/instance/org.eclipse.jdt.ui/java_bracket=255,255,255
+/instance/org.eclipse.jdt.ui/java_operator=255,255,255
+/instance/org.eclipse.jdt.ui/java_keyword=86,156,214
+/instance/org.eclipse.jdt.ui/java_keyword_return=197,134,192
+/instance/org.eclipse.jdt.ui/java_string=206,145,120
+/instance/org.eclipse.jdt.ui/java_single_line_comment=106,153,85
+/instance/org.eclipse.jdt.ui/java_multi_line_comment=106,153,85
+/instance/org.eclipse.jdt.ui/java_comment_task_tag=220,220,170
+/instance/org.eclipse.jdt.ui/java_doc_default=106,153,85
+/instance/org.eclipse.jdt.ui/java_doc_keyword=106,153,85
+/instance/org.eclipse.jdt.ui/java_doc_tag=106,153,85
+/instance/org.eclipse.jdt.ui/java_doc_link=106,153,85
+/instance/org.eclipse.jdt.ui/semanticHighlighting.annotation.color=220,220,170
+/instance/org.eclipse.jdt.ui/semanticHighlighting.annotation.enabled=true
+/instance/org.eclipse.jdt.ui/matchingBracketsColor=255,215,0
+
+# Console
+/instance/org.eclipse.debug.ui/org.eclipse.debug.ui.consoleBackground=0,0,0
+/instance/org.eclipse.debug.ui/org.eclipse.debug.ui.outColor=255,255,255
+/instance/org.eclipse.debug.ui/org.eclipse.debug.ui.inColor=78,201,176
+/instance/org.eclipse.debug.ui/org.eclipse.debug.ui.errorColor=244,112,103

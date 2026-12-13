@@ -1,0 +1,39 @@
+name: Selenium tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 20 * * *'   # daily, time in UTC
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # Chrome and Maven are preinstalled on GitHub's Ubuntu runners
+      - name: Run tests
+        run: mvn -B clean test -Dheadless=true -Dbrowser=chrome
+
+      - name: Upload test reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            reports/
+            target/surefire-reports/
+          retention-days: 14

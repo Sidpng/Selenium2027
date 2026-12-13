@@ -1,0 +1,8 @@
+target/
+reports/
+test-output/
+
+# Eclipse files, recreated on Maven import
+.settings/
+.classpath
+.project

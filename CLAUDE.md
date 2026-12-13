@@ -1,0 +1,2 @@
+- Run the suite with `mvn -B clean test -Dheadless=true`, as CI does.
+- Use `-Dkey=value` to override a config.properties value for a single run.
