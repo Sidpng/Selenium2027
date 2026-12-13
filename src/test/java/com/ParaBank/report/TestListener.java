@@ -1,4 +1,4 @@
-package com.example.listeners;
+package com.ParaBank.report;
 
 import java.util.List;
 import java.util.Map;
@@ -19,9 +19,6 @@ import com.aventstack.extentreports.markuputils.ExtentColor;
 import com.aventstack.extentreports.markuputils.MarkupHelper;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
-import com.example.driver.DriverFactory;
-import com.example.utils.ConfigReader;
-import com.example.utils.NetworkLog;
 
 public class TestListener implements ITestListener {
     private static final ExtentReports REPORT = new ExtentReports();
@@ -34,9 +31,6 @@ public class TestListener implements ITestListener {
         spark.config().setReportName("Test Execution Report");
         spark.config().setCss("td { word-break: break-word; vertical-align: top; }");
         REPORT.attachReporter(spark);
-        REPORT.setSystemInfo("Application URL", ConfigReader.get("url"));
-        REPORT.setSystemInfo("Browser", ConfigReader.get("browser"));
-        REPORT.setSystemInfo("Headless", ConfigReader.get("headless"));
         REPORT.setSystemInfo("Operating system", System.getProperty("os.name"));
     }
 
@@ -75,19 +69,21 @@ public class TestListener implements ITestListener {
 
     /** Runs before @AfterMethod, so the browser is still open. */
     private void describe(ITestResult result) {
-        WebDriver driver = DriverFactory.get();
-        if (driver == null) {
+        if (!(result.getInstance() instanceof Reportable test) || test.driver() == null) {
             return;
         }
+        WebDriver driver = test.driver();
         Capabilities browser = ((RemoteWebDriver) driver).getCapabilities();
         Object[] args = result.getParameters();
         String expected = args.length > 2 ? String.valueOf(args[2]) : "-";
-        List<NetworkLog.Entry> requests = DriverFactory.network().entries();
+        List<NetworkLog.Entry> requests = test.network().entries();
+        String opened = requests.stream().filter(NetworkLog.Entry::pageRequest).map(NetworkLog.Entry::url)
+                .findFirst().orElse("-");
 
         TEST.get().info(MarkupHelper.createTable(new String[][] {
                 { "<b>Expected result</b>", escape(expected) },
-                { "<b>URL opened</b>", escape(ConfigReader.get("url")) },
-                { "<b>URL at end of test</b>", escape(driver.getCurrentUrl()) },
+                { "<b>URL opened</b>", escape(shorten(opened)) },
+                { "<b>URL at end of test</b>", escape(shorten(driver.getCurrentUrl())) },
                 { "<b>Page title</b>", escape(driver.getTitle()) },
                 { "<b>Browser engine</b>", escape(browser.getBrowserName() + " " + browser.getBrowserVersion()) },
                 { "<b>Duration</b>", (result.getEndMillis() - result.getStartMillis()) + " ms" },
@@ -153,13 +149,15 @@ public class TestListener implements ITestListener {
     }
 
     private static String shorten(String url) {
+        // The session id in the address is not for readers of the report
+        url = url.replaceAll(";jsessionid=[^?#]*", "");
         return url.length() > 120 ? url.substring(0, 117) + "..." : url;
     }
 
     /** The report renders HTML, and these values come from the site under test. */
     private static String escape(String value) {
         return value == null ? ""
-                : value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
+                : value.replaceAll(";jsessionid=[^?#\\s\"']*", "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;")
                         .replace("\"", "&quot;");
     }
 }
