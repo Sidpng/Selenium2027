@@ -1,5 +1,7 @@
 package com.ParaBank.reports;
 
+import java.io.IOException;
+
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -28,6 +30,7 @@ public class TestListener implements ISuiteListener, ITestListener {
 
 	@Override
 	public void onFinish(ISuite suite) {
+		VideoRecorder.waitUntilSaved();
 		ReportManager.finishRun();
 	}
 
@@ -45,6 +48,8 @@ public class TestListener implements ISuiteListener, ITestListener {
 				{ "Steps", testCase.get("Test Steps").replace("\n", "<br>") },
 				{ "Expected result", testCase.get("Expected Result") },
 				{ "Priority", testCase.get("Priority") } }));
+
+		startVideo(testCase, result);
 	}
 
 	@Override
@@ -62,6 +67,23 @@ public class TestListener implements ISuiteListener, ITestListener {
 	@Override
 	public void onTestSkipped(ITestResult result) {
 		reportEntry.skip(result.getThrowable());
+	}
+
+	/** A problem with the video is noted in the report but never fails the test. */
+	private void startVideo(TestCase testCase, ITestResult result) {
+		boolean browserIsOpen = ((BaseClass) result.getInstance()).getDriver() != null;
+		if (!VideoRecorder.isEnabled() || !browserIsOpen) {
+			return;
+		}
+		String video = "videos/" + testCase.id() + ".mp4";
+		try {
+			VideoRecorder.start(ReportManager.runFolder().resolve(video));
+			reportEntry.info("<video controls width='100%' src='" + video + "'></video>");
+		} catch (IOException e) {
+			reportEntry.warning("No video: " + e.getMessage());
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
 	}
 
 	/** The picture is stored inside the HTML, so a report still works after it is moved or emailed. */

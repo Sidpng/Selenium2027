@@ -55,7 +55,8 @@ public class ReportManager {
 		return report;
 	}
 
-	private static Path runFolder() {
+	/** The folder for everything this run produces. */
+	public static Path runFolder() {
 		return Path.of("reports", format("yyyy"), format("MM-MMMM"), format("MM-dd-yyyy"),
 				suiteName.replace(' ', '-') + "_" + format("HH-mm-ss")).toAbsolutePath();
 	}

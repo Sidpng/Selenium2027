@@ -12,17 +12,20 @@ With Maven (keep the quotes, PowerShell needs them):
 
 | What | Command |
 |---|---|
-| Everything | `mvn clean test` |
-| Smoke | `mvn clean test "-Dsuite=suites/smoke.xml"` |
-| Sanity | `mvn clean test "-Dsuite=suites/sanity.xml"` |
-| Login feature | `mvn clean test "-Dsuite=suites/login.xml"` |
-| Transactions feature | `mvn clean test "-Dsuite=suites/transactions.xml"` |
-| Open account feature | `mvn clean test "-Dsuite=suites/accounts.xml"` |
-| End to end | `mvn clean test "-Dsuite=suites/e2e.xml"` |
-| Adhoc | `mvn clean test "-Dsuite=suites/adhoc.xml"` |
+| Everything | `mvn test` |
+| Smoke | `mvn test "-Dsuite=suites/smoke.xml"` |
+| Sanity | `mvn test "-Dsuite=suites/sanity.xml"` |
+| Login feature | `mvn test "-Dsuite=suites/login.xml"` |
+| Transactions feature | `mvn test "-Dsuite=suites/transactions.xml"` |
+| Open account feature | `mvn test "-Dsuite=suites/accounts.xml"` |
+| End to end | `mvn test "-Dsuite=suites/e2e.xml"` |
+| Adhoc | `mvn test "-Dsuite=suites/adhoc.xml"` |
 
 Add `"-Dheadless=true"` to run without a browser window, or `"-Dbrowser=edge"` to change browser.
 The defaults are in `src/test/resources/config.properties`.
+
+`mvn clean` is not needed. Run while Eclipse is open, it deletes files Eclipse is using and can leave a
+red mark on `pom.xml`. To clear that, right-click the project and choose **Maven > Update Project**.
 
 ## Test cases
 
@@ -51,7 +54,15 @@ reports/2026/12-December/12-15-2026/Smoke_14-05-30/
     Login_12-15-2026.html
     Transactions_12-15-2026.html
     OpenAccount_12-15-2026.html
+    videos/TC_LOGIN_01.mp4 ...
 ```
+
+Each test in a report has its steps, result, a screenshot of the last page and a video of the run.
+To share a report, send the whole run folder, because the videos are separate files.
+
+Videos need [ffmpeg](https://ffmpeg.org) 8.1 or newer on Windows and a visible browser. Only the browser window is
+recorded. Without ffmpeg the tests still run and the report says why there is no video. Use
+`"-Dvideo=false"` to turn them off.
 
 Reports stay on your computer; Git ignores them. They need an internet connection to show their styling.
 
@@ -64,7 +75,7 @@ src/main/java/com/ParaBank
     utils     ConfigReader, TestCase, TestCaseReader (Excel)
 src/test/java/com/ParaBank
     tests     BaseClass (opens and closes the browser) and the test classes
-    reports   ReportManager, TestListener
+    reports   ReportManager, TestListener, VideoRecorder
 src/test/resources
     config.properties, testcases/ParaBank_TestCases.xlsx
 suites        one TestNG suite per group
