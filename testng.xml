@@ -5,6 +5,7 @@
     <classes>
       <class name="com.ParaBank.tests.LoginTest"/>
       <class name="com.ParaBank.tests.TransactionTest"/>
+      <class name="com.ParaBank.tests.OpenAccountTest"/>
     </classes>
   </test>
 </suite>

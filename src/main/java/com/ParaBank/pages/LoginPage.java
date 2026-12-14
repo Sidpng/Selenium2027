@@ -22,10 +22,16 @@ public class LoginPage extends BasePage {
 		driver.get(ConfigReader.get("url"));
 	}
 
-	public AccountsOverviewPage login(String user, String pass) {
+	/** Fills in the form and clicks Log In, whatever the outcome. Used directly when login should fail. */
+	public void submitLogin(String user, String pass) {
 		type(username, user);
 		type(password, pass);
 		click(loginButton);
+	}
+
+	/** Logs in and waits for the Accounts Overview page. */
+	public AccountsOverviewPage login(String user, String pass) {
+		submitLogin(user, pass);
 		return new AccountsOverviewPage(driver);
 	}
 

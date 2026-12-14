@@ -15,7 +15,7 @@ public class FindTransactionsPage extends MenuPage {
 	private final By results = By.id("resultContainer");
 
 	public FindTransactionsPage(WebDriver driver) {
-		super(driver);
+		super(driver, "Find Transactions");
 	}
 
 	public void selectAccount(String accountNumber) {

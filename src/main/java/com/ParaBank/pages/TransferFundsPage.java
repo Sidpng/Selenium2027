@@ -22,7 +22,7 @@ public class TransferFundsPage extends MenuPage {
 	private final By errorTitle = By.cssSelector("#showError h1");
 
 	public TransferFundsPage(WebDriver driver) {
-		super(driver);
+		super(driver, "Transfer Funds");
 	}
 
 	/** The account numbers load a moment after the page does, so this waits for them. */
