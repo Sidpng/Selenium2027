@@ -1,6 +1,6 @@
 target/
-reports/
-test-output/
+/reports/
+/test-output/
 
 # Eclipse files, recreated on Maven import
 .settings/
