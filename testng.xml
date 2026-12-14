@@ -6,6 +6,8 @@
       <class name="com.ParaBank.tests.LoginTest"/>
       <class name="com.ParaBank.tests.TransactionTest"/>
       <class name="com.ParaBank.tests.OpenAccountTest"/>
+      <class name="com.ParaBank.tests.EndToEndTest"/>
+      <class name="com.ParaBank.tests.AdhocTest"/>
     </classes>
   </test>
 </suite>
