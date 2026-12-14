@@ -1,43 +1,47 @@
 package com.ParaBank.tests;
 
-import java.time.Duration;
+import java.lang.reflect.Method;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-import org.testng.annotations.AfterSuite;
-import org.testng.annotations.BeforeSuite;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.ParaBank.base.DriverFactory;
+import com.ParaBank.pages.AccountsOverviewPage;
+import com.ParaBank.pages.LoginPage;
+import com.ParaBank.utils.ConfigReader;
+import com.ParaBank.utils.TestCase;
+import com.ParaBank.utils.TestCaseReader;
+
+/** Parent of every test class: opens a fresh browser before each test and closes it afterwards. */
 public class BaseClass {
 
-	WebDriver driver;
+	protected WebDriver driver;
+	protected LoginPage loginPage;
+	protected TestCase testCase;
 
-	@BeforeSuite
-	void setup() {
-		driver = new ChromeDriver();
+	// alwaysRun = true: without it TestNG skips this method when only some groups are run
+	@BeforeMethod(alwaysRun = true)
+	public void setup(Method method) {
+		// The description of each @Test is its test case ID in the Excel workbook
+		testCase = TestCaseReader.find(method.getAnnotation(Test.class).description());
+
+		driver = DriverFactory.createDriver();
+		loginPage = new LoginPage(driver);
+		loginPage.open();
 	}
 
-	@Test
-	public void login() {
-
-		driver.get("https://parabank.parasoft.com/parabank/index.htm");
-		WebElement ele = driver.findElement(By.name("username"));
-		ele.sendKeys("john");
-		driver.findElement(By.name("password")).sendKeys("demo");
-		driver.findElement(By.xpath("//input[@type='submit']")).click();
-		new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.titleContains("Accounts Overview"));
-		Assert.assertTrue(driver.getTitle().contains("Accounts Overview"));
-		
-
+	@AfterMethod(alwaysRun = true)
+	public void tearDown() {
+		if (driver != null) {
+			driver.quit();
+			driver = null;
+		}
 	}
 
-	@AfterSuite()
-	void tearDown() {
-		driver.quit();
+	/** Logs in as the customer in config.properties, for tests where login is only the starting point. */
+	protected AccountsOverviewPage loginAsCustomer() {
+		return loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));
 	}
 }

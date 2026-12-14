@@ -3,6 +3,7 @@ package com.ParaBank.base;
 import java.time.Duration;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -33,5 +34,15 @@ public abstract class BasePage {
 
 	protected String getText(By locator) {
 		return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+	}
+
+	/** True if the element appears within the timeout, false if it never does. */
+	protected boolean isShown(By locator) {
+		try {
+			wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+			return true;
+		} catch (TimeoutException e) {
+			return false;
+		}
 	}
 }
