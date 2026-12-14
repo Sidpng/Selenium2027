@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="E2E">
+  <test name="E2E tests">
+    <groups>
+      <run>
+        <include name="e2e"/>
+      </run>
+    </groups>
+    <packages>
+      <package name="com.ParaBank.tests"/>
+    </packages>
+  </test>
+</suite>
