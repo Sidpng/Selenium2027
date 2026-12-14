@@ -4,6 +4,7 @@
   <test name="All tests">
     <classes>
       <class name="com.ParaBank.tests.LoginTest"/>
+      <class name="com.ParaBank.tests.TransactionTest"/>
     </classes>
   </test>
 </suite>

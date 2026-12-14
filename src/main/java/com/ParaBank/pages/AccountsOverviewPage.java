@@ -16,4 +16,9 @@ public class AccountsOverviewPage extends MenuPage {
 	public boolean hasAccounts() {
 		return isShown(accountLinks);
 	}
+
+	public AccountActivityPage openAccount(String accountNumber) {
+		click(By.linkText(accountNumber));
+		return new AccountActivityPage(driver);
+	}
 }
